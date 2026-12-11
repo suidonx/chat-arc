@@ -7,7 +7,7 @@ export function App() {
   return (
     <div class="app">
       <header class="top">
-        <h1>Chatwork Archive</h1>
+        <h1>ChatArc</h1>
         <nav>
           <button type="button" class={page() === "search" ? "active" : ""} onClick={() => setPage("search")}>
             検索

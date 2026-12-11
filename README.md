@@ -1,4 +1,4 @@
-# Chatwork Archive
+# ChatArc
 
 Chatwork のメッセージをこのブラウザに保存して、無料プランの 40 日制限より古い履歴も検索する Chrome 拡張機能です。
 
@@ -12,8 +12,8 @@ Chatwork のメッセージをこのブラウザに保存して、無料プラ�
 
 ## ビルドして Chrome に読み込む
 
-1. このリポジトリをクローンする。
-2. リポジトリの直下で `pnpm install` を実行する。
+1. リポジトリをクローンする。`git clone https://origin.cursor.com/git/ryo-oyama-dev/chat-arc.git`
+2. `chat-arc` ディレクトリで `pnpm install` を実行する。
 3. `pnpm build` を実行する。`dist/` ができる。
 4. Chrome で `chrome://extensions` を開く。
 5. デベロッパーモードをオンにする。
@@ -43,7 +43,7 @@ Chatwork のメッセージをこのブラウザに保存して、無料プラ�
 
 ## バックアップを書き出す
 
-拡張機能を削除すると、ブラウザ内の保存データも消えます。残したい履歴は **設定** の **バックアップを書き出す** で `chatwork-archive.sqlite` をダウンロードしてください。
+拡張機能を削除すると、ブラウザ内の保存データも消えます。残したい履歴は **設定** の **バックアップを書き出す** で `chat-arc.sqlite` をダウンロードしてください。
 
 ## 開発用コマンド
 

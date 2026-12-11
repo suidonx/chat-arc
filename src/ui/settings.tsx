@@ -72,10 +72,10 @@ export function Settings() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "chatwork-archive.sqlite";
+    link.download = "chat-arc.sqlite";
     link.click();
     URL.revokeObjectURL(url);
-    setNote("chatwork-archive.sqlite をダウンロードしました。");
+    setNote("chat-arc.sqlite をダウンロードしました。");
   }
 
   return (
