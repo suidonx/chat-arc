@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Chatwork Archive",
+  "description": "Chatwork のメッセージをこのブラウザに保存して、40日より前の履歴も検索します。",
+  "version": "0.1.0",
+  "action": {
+    "default_title": "Chatwork Archive を開く"
+  },
+  "background": {
+    "service_worker": "sw.js",
+    "type": "module"
+  },
+  "permissions": ["alarms", "storage", "offscreen", "unlimitedStorage"],
+  "host_permissions": ["https://api.chatwork.com/*"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}

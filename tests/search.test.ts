@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { normalize } from "../src/domain/normalize.js";
 import { planQuery } from "../src/domain/search.js";
 import type { AccountId, IncomingMessage, RoomId, SearchRequest } from "../src/domain/types.js";
-import { commitRoomBatch, replaceRooms, searchMessages } from "../src/db/ops.js";
+import { commitRoomBatch, loadContext, replaceRooms, searchMessages } from "../src/db/ops.js";
 import type { SqlDb } from "../src/db/sql.js";
 import { message, room, unix } from "./fixtures.js";
 import { openMemory } from "./memory.js";
@@ -74,6 +74,18 @@ describe("search hits", () => {
     expect(bySato.hits).toHaveLength(2);
     expect(searchMessages(db, { query: "見積", roomId: null, accountId: yamada }).hits.every((hit) => hit.accountName === "山田")).toBe(true);
     expect(searchMessages(db, ask("")).hits).toEqual([]);
+  });
+
+  it("returns the surrounding messages from the same room", () => {
+    const db = openMemory();
+    const dev = room(1, "開発", 10);
+    replaceRooms(db, [dev]);
+    const opened = message("2", 10, "山田", "中央", 2, 1);
+    save(db, dev.roomId, [message("1", 10, "山田", "前", 1, 1), opened, message("3", 10, "山田", "後", 3, 1)]);
+    const page = loadContext(db, dev.roomId, opened.messageId);
+    expect(page.roomName).toBe("開発");
+    expect(page.messages.map((item) => item.body)).toEqual(["前", "中央", "後"]);
+    expect(page.messages.filter((item) => item.target).map((item) => item.body)).toEqual(["中央"]);
   });
 
   it("returns a 3-character hit from 10000 messages in well under a second", () => {

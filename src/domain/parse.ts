@@ -143,6 +143,15 @@ export function parseWritten(value: unknown): number {
   return value;
 }
 
+export function parseFiltersPayload(value: unknown): { rooms: RoomChoice[]; accounts: AccountChoice[] } {
+  const record = recordOf(value);
+  return { rooms: arrayOf(record.rooms, parseRoomChoice), accounts: arrayOf(record.accounts, parseAccountChoice) };
+}
+
+export function parseExportPayload(value: unknown): string {
+  return stringOf(recordOf(value).base64);
+}
+
 export function parseSearchResult(value: unknown): SearchResult {
   const record = recordOf(value);
   return { hits: arrayOf(record.hits, parseSearchHit), elapsedMs: nonNegative(record.elapsedMs) };
@@ -308,7 +317,7 @@ function parseSpan(value: unknown): Span {
   return { text: stringOf(record.text), hit: record.hit };
 }
 
-function parseContextPage(value: unknown): ContextPage {
+export function parseContextPage(value: unknown): ContextPage {
   const record = recordOf(value);
   return { roomName: stringOf(record.roomName), messages: arrayOf(record.messages, parseContextMessage) };
 }
@@ -337,7 +346,7 @@ function parseAccountChoice(value: unknown): AccountChoice {
   return { accountId: accountIdOf(record.accountId), name: stringOf(record.name) };
 }
 
-function parseSyncReport(value: unknown): SyncReport {
+export function parseSyncReport(value: unknown): SyncReport {
   const record = recordOf(value);
   const at = unixOf(record.at);
   switch (stringOf(record.kind)) {

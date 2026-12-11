@@ -1,0 +1,163 @@
+:root {
+  color: #1c1915;
+  background: #f3efe6;
+  font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+h1, h2 {
+  font-weight: 650;
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.35rem;
+}
+
+nav, .actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  border: 1px solid #1c1915;
+  background: #fffdf8;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+button.active, button[type="submit"] {
+  background: #1c1915;
+  color: #fffdf8;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.filters, form {
+  display: grid;
+  gap: 12px;
+}
+
+.filters {
+  grid-template-columns: 1.4fr 1fr 1fr auto;
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+
+input, select {
+  border: 1px solid #cfc6b8;
+  background: #fffdf8;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.meta, .hint, .who {
+  color: #5c564c;
+  font-size: 0.85rem;
+}
+
+.hits {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.hit {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+}
+
+mark {
+  background: #f3d48b;
+  padding: 0 2px;
+}
+
+.context, .settings section, form {
+  background: #fffdf8;
+  border: 1px solid #e4dccf;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.context {
+  margin-top: 20px;
+}
+
+.context header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.context article {
+  padding: 8px 0;
+  border-top: 1px solid #eee6da;
+  white-space: pre-wrap;
+}
+
+.context article.target {
+  background: #fff6df;
+  margin: 0 -8px;
+  padding: 8px;
+}
+
+.body {
+  margin: 4px 0 0;
+}
+
+.error {
+  color: #8d2b2b;
+}
+
+.note {
+  margin-top: 16px;
+}
+
+.settings {
+  display: grid;
+  gap: 16px;
+}
+
+@media (max-width: 760px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}

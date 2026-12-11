@@ -141,8 +141,8 @@ export type UiRequest =
   | { kind: "me:check" }
   | { kind: "sync:run" }
   | { kind: "sync:status" }
-  | { kind: "search"; query: string; roomId: number | null; accountId: number | null }
-  | { kind: "context"; roomId: number; messageId: string }
+  | { kind: "search"; query: string; roomId: RoomId | null; accountId: AccountId | null }
+  | { kind: "context"; roomId: RoomId; messageId: MessageId }
   | { kind: "filters" }
   | { kind: "export" };
 
