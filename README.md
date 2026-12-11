@@ -19,7 +19,7 @@ Chatwork のメッセージをブラウザ内に保存し、無料プランの 4
 リポジトリをクローンしてビルドします。
 
 ```bash
-git clone https://origin.cursor.com/git/ryo-oyama-dev/chat-arc.git
+git clone https://github.com/suidonx/chat-arc.git
 cd chat-arc
 pnpm install
 pnpm build
