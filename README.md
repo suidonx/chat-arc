@@ -10,7 +10,7 @@ Chatwork のメッセージをブラウザ内に保存し、無料プランの 4
 
 ## 必要な環境
 
-- Node.js 22.12 以上
+- Node.js 26（22.12 以上で動作）
 - pnpm
 - Google Chrome
 
